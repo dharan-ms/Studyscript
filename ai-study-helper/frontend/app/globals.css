@@ -14,3 +14,26 @@ body {
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
 }
+
+.lux-panel {
+  border: 1px solid rgba(251, 191, 36, 0.18);
+  background: linear-gradient(145deg, rgba(8, 8, 9, 0.9), rgba(17, 17, 19, 0.75));
+  box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.lux-shimmer {
+  position: relative;
+}
+
+.lux-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
