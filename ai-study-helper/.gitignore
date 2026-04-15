@@ -1,0 +1,11 @@
+node_modules
+**/node_modules
+.next
+dist
+coverage
+.env
+.env.local
+.DS_Store
+
+# Large login background (copy from Downloads if needed)
+frontend/public/videos/login-bg.mp4
