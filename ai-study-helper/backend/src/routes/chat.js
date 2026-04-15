@@ -32,7 +32,15 @@ ${message}`;
     res.json({ reply });
   } catch (error) {
     const message = String(error?.message || "");
-    if (message.includes("429") || message.toLowerCase().includes("quota")) {
+    const lowerMessage = message.toLowerCase();
+    const shouldUseFallback =
+      message.includes("429") ||
+      lowerMessage.includes("quota") ||
+      lowerMessage.includes("api key not valid") ||
+      lowerMessage.includes("api_key_invalid") ||
+      lowerMessage.includes("gemini_api_key is not configured");
+
+    if (shouldUseFallback) {
       const doc = await Document.findOne({ _id: req.body.documentId, userId: req.user.id });
       if (!doc) {
         return res.status(404).json({ message: "Document not found" });
