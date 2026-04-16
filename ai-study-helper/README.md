@@ -85,8 +85,44 @@ Runs on `http://localhost:3000`
 
 ## Deployment
 
-- Frontend: Vercel
-- Backend: Render or Railway
-- Database: MongoDB Atlas
+### 1. Database (MongoDB Atlas)
 
-Set environment variables in your deployment platform dashboard, never in source code.
+1. Create a free account at [mongodb.com/atlas](https://www.mongodb.com/atlas)
+2. Create a free M0 cluster
+3. Create a database user and whitelist `0.0.0.0/0` for access
+4. Get your connection string: `mongodb+srv://user:pass@cluster.mongodb.net/ai-study-helper`
+
+### 2. Backend (Render)
+
+1. Push your code to GitHub
+2. Go to [render.com](https://render.com) and connect your GitHub repo
+3. Click **New > Blueprint** and select this repo (uses `render.yaml`)
+4. Or manually create a **Web Service**:
+   - Root directory: `backend`
+   - Build command: `npm install`
+   - Start command: `npm start`
+5. Add environment variables:
+   ```
+   NODE_ENV=production
+   JWT_SECRET=<generate-a-secure-secret>
+   GEMINI_API_KEY=<your-gemini-api-key>
+   MONGO_URI=<your-mongodb-atlas-uri>
+   FRONTEND_URL=https://your-app.vercel.app
+   ```
+6. Deploy and note your backend URL (e.g., `https://ai-study-helper-api.onrender.com`)
+
+### 3. Frontend (Vercel)
+
+1. Go to [vercel.com](https://vercel.com) and import your GitHub repo
+2. Set root directory: `frontend`
+3. Add environment variable:
+   ```
+   NEXT_PUBLIC_API_URL=https://your-backend.onrender.com/api
+   ```
+4. Deploy
+
+### 4. Update CORS
+
+After deploying the frontend, update the backend's `FRONTEND_URL` environment variable on Render to match your Vercel URL.
+
+**Important:** Never commit secrets to source code. Always use environment variables in your deployment platform.

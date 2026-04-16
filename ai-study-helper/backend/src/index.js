@@ -12,7 +12,15 @@ dotenv.config();
 const app = express();
 const PORT = Number(process.env.PORT || 5001);
 
-app.use(cors());
+const allowedOrigins = [
+  "http://localhost:3000",
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true,
+}));
 app.use(express.json({ limit: "10mb" }));
 
 app.get("/api/health", (req, res) => {
