@@ -1,4 +1,4 @@
-import mongoose from "../../../db/mongoose.js";
+import mongoose from "mongoose";
 import { MongoMemoryServer } from "mongodb-memory-server";
 
 let memoryServer;

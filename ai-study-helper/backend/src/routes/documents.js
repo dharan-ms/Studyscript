@@ -1,6 +1,6 @@
 import express from "express";
 import multer from "multer";
-import { Document } from "../../../db/index.js";
+import { Document } from "../models/index.js";
 import { authMiddleware } from "../middleware/auth.js";
 import { extractTextFromFile } from "../utils/extractText.js";
 import { generateText } from "../services/gemini.js";

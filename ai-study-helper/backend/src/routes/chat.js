@@ -1,6 +1,6 @@
 import express from "express";
 import { authMiddleware } from "../middleware/auth.js";
-import { Document } from "../../../db/index.js";
+import { Document } from "../models/index.js";
 import { generateText } from "../services/gemini.js";
 import { buildLocalChatReply } from "../utils/localStudyFallback.js";
 
