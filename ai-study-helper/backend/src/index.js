@@ -34,8 +34,8 @@ app.use("/api", chatRoutes);
 app.use(errorHandler);
 
 const startServer = (preferredPort) => {
-  const server = app.listen(preferredPort, () => {
-    console.log(`Server running on http://localhost:${preferredPort}`);
+  const server = app.listen(preferredPort, "0.0.0.0", () => {
+    console.log(`Server running on port ${preferredPort}`);
   });
 
   server.on("error", (error) => {
